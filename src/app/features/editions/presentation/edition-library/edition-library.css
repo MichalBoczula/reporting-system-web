@@ -264,3 +264,41 @@ thead + tbody tr:first-child td {
     margin-top: 26px;
   }
 }
+@media (max-width: 680px) {
+  .history thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .history table,
+  .history tbody {
+    display: block;
+  }
+  .history tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 5px 12px;
+    padding: 14px;
+  }
+  .history tbody tr + tr {
+    border-top: 1px solid #e4e9e1;
+  }
+  .history tbody tr td {
+    padding: 0;
+    border-top: 0;
+    white-space: normal;
+  }
+  .history td:first-child,
+  .history td:last-child {
+    grid-column: 1 / -1;
+  }
+  .history td:last-child {
+    margin-top: 3px;
+  }
+  .table-actions button {
+    min-height: 36px;
+  }
+}

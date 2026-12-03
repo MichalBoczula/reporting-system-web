@@ -125,6 +125,7 @@ test('operator retries a lost reply and resumes with corrected pins', async ({
   await page.goto('/runs');
   await page.getByRole('button', { name: 'Start run' }).click();
   await expect(page.getByRole('alert')).toBeVisible();
+  await page.reload();
   await page.getByRole('button', { name: 'Start run' }).click();
   await expect(page.getByText('Missing Sales 2026-06')).toBeVisible();
   expect(new Set(keys).size).toBe(1);
@@ -151,7 +152,7 @@ test('failed run can retry same input and reopen by ID', async ({ page }) => {
     });
   });
   await page.goto('/runs');
-  await page.getByLabel('Run ID', { exact: true }).fill('previous');
+  await page.getByRole('textbox', { name: 'Run ID' }).fill('previous');
   await page.getByRole('button', { name: 'Look up' }).click();
   await expect(page.getByText('Inference unavailable')).toBeVisible();
   await page.getByRole('button', { name: 'Resume run' }).click();

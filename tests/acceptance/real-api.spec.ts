@@ -15,7 +15,7 @@ test('merged API publishes H1 and serves both Office downloads', async ({
     readFileSync(process.env.RS_TOKEN_FILE!, 'utf8').trim(),
   );
   await page.goto('/runs');
-  await page.getByLabel('Period type').click();
+  await page.getByRole('combobox', { name: /Period type/ }).click();
   await page.getByRole('option', { name: 'Half-year' }).click();
   for (const [label, value] of [
     ['Report start', '2026-01'],
@@ -23,7 +23,7 @@ test('merged API publishes H1 and serves both Office downloads', async ({
     ['Comparison start', '2025-01'],
     ['Comparison end', '2025-06'],
   ])
-    await page.getByLabel(label, { exact: true }).fill(value);
+    await page.getByLabel(label).fill(value);
   await page.getByRole('button', { name: 'Start run' }).click();
   await expect(page.getByText('This edition is published.')).toBeVisible({
     timeout: 60000,
