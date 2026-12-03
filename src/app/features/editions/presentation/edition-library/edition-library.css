@@ -1,0 +1,304 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  border-bottom: 1px solid #dce1d8;
+  padding-bottom: 24px;
+}
+.filters button {
+  border: 1px solid #d8ded5;
+  background: transparent;
+  color: #4b6255;
+  padding: 7px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 550;
+}
+.filters button[aria-pressed='true'] {
+  background: #244f40;
+  border-color: #244f40;
+  color: #fff;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
+  gap: 15px;
+}
+.edition-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid #cedbc7;
+  background: #e8efdf;
+  border-radius: 13px;
+  display: flex;
+  align-items: stretch;
+  min-height: 220px;
+}
+.card-content {
+  z-index: 1;
+  flex: 1;
+  padding: clamp(20px, 2.1vw, 34px);
+  min-width: 0;
+}
+.card-meta {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #445d4e;
+  font-size: 12px;
+  font-weight: 550;
+}
+.dot {
+  background: #48825a;
+  height: 7px;
+  width: 7px;
+  border-radius: 50%;
+}
+.meta-divider {
+  color: #8d9f89;
+  margin: 0 3px;
+}
+.edition-card h3 {
+  font-size: clamp(24px, 2.6vw, 37px);
+  letter-spacing: -1.5px;
+  line-height: 1.12;
+  margin: 18px 0 7px;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+.date-range {
+  font-size: 14px;
+  color: #485e50;
+}
+.download-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 25px;
+}
+.download-actions .MuiButton-root {
+  font-size: 13px;
+  min-height: 36px;
+  padding: 5px 13px;
+}
+.download-actions .MuiButton-outlined {
+  background: #f6f9ee;
+  border-color: #a7baa3;
+}
+.cover {
+  align-self: stretch;
+  width: 32%;
+  min-width: 116px;
+  position: relative;
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(128deg, transparent 0 19px, #bacbb341 19px 20px),
+    #dce8cf;
+  clip-path: polygon(15% 0, 100% 0, 100% 100%, 0 100%);
+}
+.paper,
+.back-paper {
+  position: absolute;
+  width: 112px;
+  height: 152px;
+  top: 50%;
+  left: 50%;
+  border: 1px solid #72977a;
+  transform: translate(-47%, -50%) rotate(9deg);
+  border-radius: 2px;
+  background: #bed3ab;
+  box-shadow: 2px 7px 12px #203d3019;
+}
+.paper {
+  transform: translate(-55%, -51%) rotate(-7deg);
+  color: #e4eed0;
+  background: #275741;
+  padding: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.paper-top {
+  font-size: 7px;
+  font-weight: 650;
+  letter-spacing: 1.5px;
+  border-bottom: 1px solid #99b38b;
+  padding-bottom: 7px;
+}
+.paper-code {
+  line-height: 0.96;
+  font-size: 34px;
+  letter-spacing: -2px;
+}
+.paper-code span {
+  display: block;
+  font-size: 18px;
+  letter-spacing: -0.5px;
+  margin-top: 3px;
+}
+.paper-lines {
+  height: 25px;
+  background: repeating-linear-gradient(
+    115deg,
+    transparent 0 5px,
+    #9ab88e 5px 6px
+  );
+}
+.cards:not(.single) .cover {
+  width: 23%;
+  min-width: 75px;
+}
+.cards:not(.single) .paper,
+.cards:not(.single) .back-paper {
+  width: 84px;
+  height: 121px;
+}
+.history {
+  margin-top: 32px;
+}
+.table-scroll {
+  overflow: auto;
+  background: white;
+  border: 1px solid #d9e0d5;
+  border-radius: 12px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+  text-align: left;
+}
+th,
+td {
+  padding: 15px 19px;
+  font-size: 13px;
+  color: #53675a;
+}
+th {
+  font-size: 12px;
+  background: #f0f3ed;
+  font-weight: 600;
+}
+tr + tr td,
+thead + tbody tr:first-child td {
+  border-top: 1px solid #e4e9e1;
+}
+.report-cell,
+.table-actions {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.file-icon {
+  width: 34px;
+  height: 39px;
+  background: #edf3e6;
+  color: #44734f;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+}
+.file-icon svg {
+  width: 19px;
+}
+.report-cell strong,
+.report-cell small {
+  display: block;
+}
+.report-cell strong {
+  font-size: 14px;
+  color: #243b2c;
+}
+.report-cell small {
+  font-size: 12px;
+  margin-top: 3px;
+}
+.table-actions {
+  gap: 4px;
+}
+.table-actions button {
+  font-size: 11px;
+}
+.table-actions .MuiButton-startIcon {
+  margin-right: 3px;
+}
+@media (max-width: 680px) {
+  .filters {
+    padding-bottom: 17px;
+  }
+  .filters button {
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+  .edition-card {
+    min-height: 195px;
+  }
+  .card-content {
+    padding: 20px 14px;
+  }
+  .cover,
+  .cards:not(.single) .cover {
+    min-width: 58px;
+    width: 17%;
+  }
+  .paper,
+  .back-paper {
+    width: 75px;
+    height: 111px;
+    padding: 8px;
+  }
+  .download-actions .MuiButton-root {
+    font-size: 12px;
+    padding: 4px 8px;
+  }
+  .edition-card h3 {
+    margin-top: 15px;
+  }
+  th,
+  td {
+    padding: 12px;
+  }
+  .history {
+    margin-top: 26px;
+  }
+}
+@media (max-width: 680px) {
+  .history thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .history table,
+  .history tbody {
+    display: block;
+  }
+  .history tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 5px 12px;
+    padding: 14px;
+  }
+  .history tbody tr + tr {
+    border-top: 1px solid #e4e9e1;
+  }
+  .history tbody tr td {
+    padding: 0;
+    border-top: 0;
+    white-space: normal;
+  }
+  .history td:first-child,
+  .history td:last-child {
+    grid-column: 1 / -1;
+  }
+  .history td:last-child {
+    margin-top: 3px;
+  }
+  .table-actions button {
+    min-height: 36px;
+  }
+}

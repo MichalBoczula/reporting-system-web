@@ -1,4 +1,310 @@
+:root {
+  color: #172e29;
+  background: #f8f9f6;
+  font-family: 'DM Sans', sans-serif;
+  font-synthesis: none;
+}
+* {
+  box-sizing: border-box;
+}
 body {
-  margin: 2rem;
-  font-family: system-ui, sans-serif;
+  margin: 0;
+}
+button,
+input {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #ca923d;
+  outline-offset: 3px;
+}
+.frame {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 244px minmax(0, 1fr);
+}
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  background: #153b32;
+  color: #f5f8ee;
+  display: flex;
+  flex-direction: column;
+  padding: 36px 19px 22px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.7px;
+}
+.sidebar .brand {
+  margin: 0 6px;
+}
+.brand-mark {
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+  border-radius: 9px;
+  width: 33px;
+  height: 33px;
+  background: #d7e9a7;
+  padding: 8px;
+}
+.brand-mark i {
+  width: 4px;
+  background: #234b3c;
+  border-radius: 1px;
+}
+.brand-mark i:nth-child(1) {
+  height: 8px;
+}
+.brand-mark i:nth-child(2) {
+  height: 13px;
+}
+.brand-mark i:nth-child(3) {
+  height: 17px;
+}
+.sidebar nav {
+  display: grid;
+  gap: 6px;
+  margin-top: 55px;
+}
+.sidebar nav a {
+  color: #c7d7cd;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  text-decoration: none;
+  padding: 13px 15px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 550;
+}
+.sidebar nav a.active {
+  background: #315247;
+  color: white;
+  box-shadow: inset 3px 0 #cfe7a0;
+}
+.sidebar nav svg {
+  width: 20px;
+}
+.profile {
+  margin-top: auto;
+  border-top: 1px solid #456158;
+  padding: 19px 2px 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.profile strong,
+.profile small {
+  display: block;
+}
+.profile strong {
+  font-size: 13px;
+}
+.profile small {
+  font-size: 11px;
+  color: #c0d0c5;
+  margin-top: 2px;
+}
+.avatar {
+  border-radius: 50%;
+  background: #c9dbb3;
+  color: #23483d;
+  font-weight: 700;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+}
+.profile .MuiIconButton-root {
+  color: #c1d3c7;
+  margin-left: auto;
+}
+.profile .MuiSvgIcon-root {
+  width: 18px;
+}
+.frame main {
+  min-width: 0;
+}
+.topline {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border-bottom: 1px solid #dde2db;
+  height: 62px;
+  padding: 0 clamp(22px, 4vw, 70px);
+  font-size: 12px;
+  font-weight: 600;
+  background: #fbfcf9;
+}
+.topline span,
+.topline b {
+  color: #697a71;
+}
+.topline b {
+  font-weight: 400;
+}
+.page {
+  max-width: 1450px;
+  margin: auto;
+  padding: 43px clamp(22px, 4vw, 70px) 65px;
+}
+.page-heading {
+  margin-bottom: 28px;
+}
+.page-heading h1,
+.signin h1 {
+  font-size: clamp(34px, 3.8vw, 54px);
+  line-height: 1.04;
+  font-weight: 550;
+  letter-spacing: -2.7px;
+}
+.page-heading p,
+.signin p {
+  margin-top: 11px;
+  color: #596c61;
+  font-size: 15px;
+}
+.section-title {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin: 26px 0 15px;
+}
+.section-title h2,
+.panel h2,
+.state h2 {
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.8px;
+}
+.section-title > span,
+.hint {
+  color: #66776d;
+  font-size: 13px;
+}
+.state {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 12px;
+  background: white;
+  border: 1px solid #dce1d8;
+  min-height: 190px;
+  border-radius: 13px;
+}
+.state p {
+  color: #6b786f;
+}
+.MuiAlert-root {
+  margin: 12px 0;
+}
+.skip {
+  position: fixed;
+  left: 8px;
+  top: -100px;
+  z-index: 10;
+  background: white;
+  padding: 10px;
+}
+.skip:focus {
+  top: 8px;
+}
+.topline .mobile-menu,
+.scrim {
+  display: none;
+}
+.signin {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(115deg, #14382f, #245448);
+}
+.signin-frame {
+  width: min(490px, calc(100% - 32px));
+  color: #f3f6e8;
+}
+.signin-content {
+  margin-top: 30px;
+  background: #f7f8ee;
+  color: #153b32;
+  border-radius: 16px;
+  padding: clamp(25px, 6vw, 48px);
+}
+.signin-content .MuiButton-root,
+.signin-content .MuiCircularProgress-root {
+  margin-top: 26px;
+}
+@media (max-width: 850px) {
+  .frame {
+    grid-template-columns: 205px minmax(0, 1fr);
+  }
+  .sidebar {
+    padding: 27px 12px;
+  }
+  .brand {
+    font-size: 17px;
+  }
+  .page {
+    padding-top: 30px;
+  }
+}
+@media (max-width: 680px) {
+  .frame {
+    display: block;
+  }
+  .sidebar {
+    position: fixed;
+    z-index: 4;
+    left: 0;
+    transform: translateX(-100%);
+    width: 245px;
+    transition: transform 0.15s;
+  }
+  .sidebar.open {
+    transform: none;
+  }
+  .scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: #122d2566;
+    border: 0;
+    z-index: 3;
+  }
+  .topline .mobile-menu {
+    display: inline-flex;
+    min-width: 32px;
+    padding: 3px;
+  }
+  .topline {
+    height: 52px;
+    padding-left: 16px;
+  }
+  .page {
+    padding: 28px 17px 45px;
+  }
+  .page-heading {
+    margin-bottom: 22px;
+  }
+  .page-heading h1 {
+    letter-spacing: -1.6px;
+  }
 }

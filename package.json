@@ -1,31 +1,42 @@
 {
   "name": "reporting-system-web",
-  "version": "0.1.0",
-  "dependencies": {
-    "@angular/common": "^22.2.0",
-    "@angular/compiler": "^22.2.0",
-    "@angular/core": "^22.2.0",
-    "@angular/platform-browser": "^22.2.0",
-    "rxjs": "~7.8.0",
-    "tslib": "^2.3.0"
-  },
-  "devDependencies": {
-    "@angular/build": "^22.2.4",
-    "@angular/cli": "^22.2.4",
-    "@angular/compiler-cli": "^22.2.0",
-    "@playwright/test": "^1.64.1",
-    "@types/node": "^24.0.0",
-    "prettier": "^3.8.1",
-    "typescript": "~6.0.2"
-  },
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
   "engines": {
     "node": "^24.0.0"
   },
-  "private": true,
   "scripts": {
-    "start": "ng serve",
-    "build": "ng build",
-    "format:check": "prettier --check \"src/**/*.ts\" \"e2e/**/*.ts\" playwright.config.ts",
+    "start": "vite --host 127.0.0.1 --port 4200",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "generate:api": "openapi-typescript contracts/upstream/reporting-v1.json -o src/app/shared/infrastructure/api-clients/reporting/schema.ts",
+    "format:check": "prettier --check src tests playwright.config.ts vite.config.ts",
     "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "@reduxjs/toolkit": "^2.8.0",
+    "react-redux": "^9.2.0",
+    "@mui/material": "^7.2.0",
+    "@mui/icons-material": "^7.2.0",
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.0",
+    "@azure/msal-browser": "^4.26.0",
+    "openapi-fetch": "^0.15.0",
+    "react-router-dom": "^7.8.0",
+    "@fontsource/dm-sans": "^5.2.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.64.1",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "prettier": "^3.8.1",
+    "typescript": "~5.9.3",
+    "vite": "^7.2.0",
+    "@vitejs/plugin-react": "^5.1.0",
+    "openapi-typescript": "^7.10.0"
   }
 }
