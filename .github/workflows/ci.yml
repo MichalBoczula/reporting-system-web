@@ -9,18 +9,74 @@ permissions:
 jobs:
   checks:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
+    env:
+      RS_TOKEN_FILE: /tmp/rs10-playwright-token
+      RS_MONGO: mongodb://127.0.0.1:27017/?replicaSet=rs0
+      RS_BLOB: "DefaultEndpointsProtocol=http;AccountName=reporting;AccountKey=cmVwb3J0aW5nLWVtdWxhdG9yLXRlc3Qta2V5;BlobEndpoint=http://127.0.0.1:10000/reporting;"
+      RS_REFERENCE_ARCHIVE: ${{ github.workspace }}/.reference/contracts/v1/fixtures/h1-reference.zip
+    services:
+      azurite:
+        image: mcr.microsoft.com/azure-storage/azurite:3.35.0
+        env:
+          AZURITE_ACCOUNTS: reporting:cmVwb3J0aW5nLWVtdWxhdG9yLXRlc3Qta2V5
+        ports:
+          - 10000:10000
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
           cache: npm
+      - uses: actions/checkout@v4
+        with:
+          repository: MichalBoczula/reporting-system-api
+          ref: dece8a67fd79a644bf64d43db775f1f71e02d213
+          path: .api
+          persist-credentials: false
+      - run: cmp contracts/upstream/reporting-v1.json .api/contracts/v1/openapi.json
       - run: npm ci
+      - run: npm run generate:api && git diff --exit-code -- src/app/shared/infrastructure/api-clients
       - run: npm run format:check
       - run: npm run build
       - run: npx playwright install --with-deps chromium
-      - run: npm run test:e2e
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.9"
+      - name: Install merged API
+        working-directory: .api
+        run: uv python install 3.14 && uv sync --locked
+      - name: Start classic MongoDB with transaction support
+        run: |
+          docker run -d --name rs-mongo -p 127.0.0.1:27017:27017 mongo:8.0 --replSet rs0 --bind_ip_all
+          for i in {1..60}; do
+            if docker exec rs-mongo mongosh --quiet --eval 'db.adminCommand({ping:1}).ok' >/dev/null 2>&1; then break; fi
+            sleep 1
+          done
+          docker exec rs-mongo mongosh --quiet --eval 'rs.initiate({_id:"rs0",members:[{_id:0,host:"127.0.0.1:27017"}]})'
+          .api/.venv/bin/python -c 'import os; from pymongo import MongoClient; assert MongoClient(os.environ["RS_MONGO"], serverSelectionTimeoutMS=60000).admin.command("ping")["ok"]'
+      - name: Fetch the merged supervisor reference fixture
+        uses: actions/checkout@v4
+        with:
+          repository: MichalBoczula/reporting-system-supervisor
+          ref: be35e71e28789dc16f1e5cfc4c77b8bcfdf78721
+          path: .reference
+          persist-credentials: false
+          sparse-checkout: contracts/v1/fixtures
+      - name: Exercise browser flows against fixtures and the merged API
+        run: |
+          .api/.venv/bin/python tests/acceptance/support/api_host.py > "$RUNNER_TEMP/api.log" 2>&1 &
+          api_pid=$!
+          trap 'kill "$api_pid" || true' EXIT
+          curl --retry 30 --retry-all-errors --retry-delay 1 -fsS http://127.0.0.1:8080/ready || { cat "$RUNNER_TEMP/api.log"; exit 1; }
+          npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: portal-browser-evidence
+          path: |
+            playwright-report/
+            test-results/**/*.png
 
   image:
     needs: checks
@@ -37,10 +93,14 @@ jobs:
           IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}"
           echo "IMAGE=$IMAGE" >> "$GITHUB_ENV"
           docker build --tag "$IMAGE:$GITHUB_SHA" .
-          docker run -d --name portal -p 127.0.0.1:8080:8080 "$IMAGE:$GITHUB_SHA"
-          trap 'docker rm -f portal' EXIT
+          docker network create rs-portal
+          docker run -d --network rs-portal --name api-smoke nginx:stable-alpine sh -c 'mkdir -p /usr/share/nginx/html/api/v1; echo ok >/usr/share/nginx/html/api/v1/editions; exec nginx -g "daemon off;"'
+          docker run -d --network rs-portal -e REPORTING_API_ORIGIN=http://api-smoke --name portal -p 127.0.0.1:8080:8080 "$IMAGE:$GITHUB_SHA"
+          trap 'docker rm -f portal api-smoke; docker network rm rs-portal' EXIT
           curl --retry 8 --retry-all-errors --retry-delay 1 --max-time 5 -fsS http://127.0.0.1:8080/ -o "$RUNNER_TEMP/portal.html"
-          grep -q '<app-root' "$RUNNER_TEMP/portal.html"
+          grep -q 'id="root"' "$RUNNER_TEMP/portal.html"
+          curl -fsS http://127.0.0.1:8080/runs | grep -q 'id="root"'
+          test "$(curl -fsS http://127.0.0.1:8080/api/v1/editions)" = ok
       - name: Publish the tested image to GHCR
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         env:

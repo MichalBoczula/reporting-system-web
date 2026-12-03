@@ -1,5 +1,3 @@
-# Build and release
+# Portal image
 
-CI builds the image and smoke-tests it on every PR. A push to main publishes the tested local image to GHCR using its commit SHA. The image-reference artifact records the registry digest and source commit for Terraform promotion.
-
-The portal serves its production build on port 8080.
+CI builds the React portal once, serves it through unprivileged Nginx on port 8080, checks a deep link and the same-origin API proxy, and publishes the tested image by digest on main. Set REPORTING_API_ORIGIN to the internal API origin without a trailing slash. Mount public Entra settings at /usr/share/nginx/html/config.json. See the README for the required fields.
