@@ -39,7 +39,14 @@ jobs:
       - run: npm run generate:api && git diff --exit-code -- src/app/shared/infrastructure/api-clients
       - run: npm run format:check
       - run: npm run build
-      - run: npx playwright install --with-deps chromium
+      - name: Select Chromium for Playwright
+        run: |
+          if chrome=$(command -v google-chrome); then
+            "$chrome" --version
+            echo "CHROMIUM_PATH=$chrome" >> "$GITHUB_ENV"
+          else
+            npx playwright install --with-deps --only-shell chromium
+          fi
       - uses: astral-sh/setup-uv@v6
         with:
           version: "0.13.9"
