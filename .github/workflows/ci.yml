@@ -39,7 +39,8 @@ jobs:
           docker build --tag "$IMAGE:$GITHUB_SHA" .
           docker run -d --name portal -p 127.0.0.1:8080:8080 "$IMAGE:$GITHUB_SHA"
           trap 'docker rm -f portal' EXIT
-          curl --retry 8 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8080/ | grep -q '<app-root'
+          curl --retry 8 --retry-all-errors --retry-delay 1 --max-time 5 -fsS http://127.0.0.1:8080/ -o "$RUNNER_TEMP/portal.html"
+          grep -q '<app-root' "$RUNNER_TEMP/portal.html"
       - name: Publish the tested image to GHCR
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         env:
